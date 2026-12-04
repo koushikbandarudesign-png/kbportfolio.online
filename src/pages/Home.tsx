@@ -282,6 +282,66 @@ export default function Home() {
             </div>
             <PromoVideo ambient preload="metadata" aria-label="Telmy promo film" style={{ flex: "1 1 560px", minWidth: "0", aspectRatio: "16 / 10", borderRadius: "16px", background: "#000", objectFit: "cover" }} />
           </article>
+          {/* GIGA CAKE */}
+          <article style={{ marginTop: "96px", display: "flex", flexWrap: "wrap", gap: "48px", alignItems: "center" }}>
+            <HashLink to={v.gigacakeHref} aria-label="Giga Cake case study" style={{ flex: "1 1 560px", minWidth: "0", display: "block", textDecoration: "none" }}>
+              <Shot name="gc-cake" zoomable={false} alt="The Giga Cake: three tiers of India’s food supply chain on a plate of outside forces, with lines tracing how adulteration moves between stakeholders" loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 10", objectFit: "cover", borderRadius: "16px", border: "1px solid var(--line)", background: "#FFFFFF", cursor: "pointer" }} />
+            </HashLink>
+            <div style={{ flex: "1 1 420px", maxWidth: "520px" }}>
+              <p className="eyebrow">03 · Systems design · Public health</p>
+              <h3 style={{ margin: "12px 0 0", fontSize: "44px", letterSpacing: "-0.025em", fontWeight: "500", lineHeight: "1.05" }}>Giga Cake</h3>
+              <p style={{ margin: "10px 0 0", fontSize: "19px", lineHeight: "1.45", color: "var(--ink2)" }}>
+                A systems map of why food adulteration persists in India, and where design can act on it.
+              </p>
+              {v.isRec && (
+                <>
+                  <dl className="dl-2col" style={{ margin: "28px 0 0", display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "16px", borderTop: "1px solid var(--line)", paddingTop: "20px" }}>
+                    <div>
+                      <dt className="label">Role</dt>
+                      <dd className="meta-value-sm">Systems designer</dd>
+                    </div>
+                    <div>
+                      <dt className="label">Timeline</dt>
+                      <dd className="meta-value-sm">2 months</dd>
+                    </div>
+                    <div>
+                      <dt className="label">Team</dt>
+                      <dd className="meta-value-sm">Four designers</dd>
+                    </div>
+                  </dl>
+                  <div style={{ marginTop: "20px", padding: "20px", borderRadius: "12px", background: "var(--surface)", border: "1px solid var(--line)" }}>
+                    <p style={{ margin: "0", fontSize: "36px", letterSpacing: "-0.02em" }}>50+</p>
+                    <p style={{ margin: "6px 0 0", fontSize: "15px", lineHeight: "1.5", color: "var(--ink2)" }}>
+                      home tests already published by FSSAI, yet most of the people we asked barely knew them.
+                    </p>
+                  </div>
+                </>
+              )}
+              {v.isDes && (
+                <>
+                  <p style={{ margin: "28px 0 12px", fontFamily: "'JetBrains Mono', ui-monospace, monospace", fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--ink3)" }}>The hard decision</p>
+                  <ul style={{ margin: "0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "8px" }}>
+                    <li style={{ display: "flex", justifyContent: "space-between", gap: "12px", alignItems: "center", padding: "14px 16px", borderRadius: "10px", border: "1px solid var(--line)", background: "var(--surface)" }}>
+                      <span style={{ fontSize: "16px", color: "var(--ink3)", textDecoration: "line-through" }}>Heavier fines and more raids</span>
+                      <span style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace", fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--ink3)" }}>Rejected</span>
+                    </li>
+                    <li style={{ display: "flex", justifyContent: "space-between", gap: "12px", alignItems: "center", padding: "14px 16px", borderRadius: "10px", border: "1px solid var(--line)", background: "var(--surface)" }}>
+                      <span style={{ fontSize: "16px", color: "var(--ink3)", textDecoration: "line-through" }}>An awareness campaign on its own</span>
+                      <span style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace", fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--ink3)" }}>Rejected</span>
+                    </li>
+                    <li style={{ display: "flex", justifyContent: "space-between", gap: "12px", alignItems: "center", padding: "14px 16px", borderRadius: "10px", border: "2px solid var(--accent)", background: "var(--surface)" }}>
+                      <span style={{ fontSize: "16px", color: "var(--ink)" }}>Map the whole system, then pick leverage points</span>
+                      <span style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace", fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--accent)" }}>Chosen</span>
+                    </li>
+                  </ul>
+                  <p style={{ margin: "14px 0 0", fontSize: "15px", lineHeight: "1.5", color: "var(--ink2)" }}>
+                    Each obvious fix treated one symptom. The map showed where they connect.
+                  </p>
+                </>
+              )}
+              <HashLink to={v.gigacakeHref} style={{ marginTop: "24px", display: "inline-flex", alignItems: "center", minHeight: "44px", fontSize: "16px", color: "var(--accent)", textDecoration: "none" }}>Read the case study →</HashLink>
+            </div>
+          </article>
         </div>
       </section>
       {/* PRINCIPLES (the one dark moment) */}

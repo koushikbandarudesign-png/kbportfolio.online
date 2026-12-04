@@ -671,7 +671,7 @@ export default function TelmyProcess() {
               <p style={{ margin: "0", fontSize: "22px" }}>
                 The lesson: an assistant that waits to be asked is one more thing to manage.
               </p>
-              <HashLink to="connx-process" style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 24px", borderRadius: "999px", background: "var(--ink)", color: "var(--on-ink)", textDecoration: "none", fontSize: "16px" }}>Next: CONNX →</HashLink>
+              <HashLink to="gigacake-process" style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 24px", borderRadius: "999px", background: "var(--ink)", color: "var(--on-ink)", textDecoration: "none", fontSize: "16px" }}>Next: Giga Cake →</HashLink>
             </div>
           </section>
         </main>

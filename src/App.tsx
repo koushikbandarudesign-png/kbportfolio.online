@@ -6,6 +6,8 @@ import { useSite } from './context/SiteContext'
 import { useScrollSpy } from './hooks/useScrollSpy'
 import Connx from './pages/Connx'
 import ConnxProcess from './pages/ConnxProcess'
+import GigaCake from './pages/GigaCake'
+import GigaCakeProcess from './pages/GigaCakeProcess'
 import Home from './pages/Home'
 import Telmy from './pages/Telmy'
 import TelmyProcess from './pages/TelmyProcess'
@@ -17,6 +19,8 @@ const PAGES: Record<Route, ComponentType> = {
   'connx-process': ConnxProcess,
   telmy: Telmy,
   'telmy-process': TelmyProcess,
+  gigacake: GigaCake,
+  'gigacake-process': GigaCakeProcess,
 }
 
 export default function App() {

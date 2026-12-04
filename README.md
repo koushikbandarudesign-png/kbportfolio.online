@@ -1,6 +1,6 @@
 # Koushik Bandaru — Product Designer portfolio
 
-Portfolio site with two case studies (CONNX and Telmy), each readable as a short recruiter summary or a full designer process.
+Portfolio site with three case studies (CONNX, Telmy and Giga Cake), each readable as a short recruiter summary or a full designer process.
 
 Built with Vite, React 18 and TypeScript. No router or UI library: pages are plain components and navigation uses URL hashes (`#connx`, `#telmy-process`, …), so the build is fully static.
 
@@ -22,7 +22,7 @@ src/
   context/
     SiteContext.tsx       current route + "Reading as" lens (recruiter / designer)
     OverlayContext.tsx    lightbox and résumé viewer state
-  pages/                  Home, Connx, ConnxProcess, Telmy, TelmyProcess
+  pages/                  Home, Connx, ConnxProcess, Telmy, TelmyProcess, GigaCake, GigaCakeProcess
   components/
     HashLink.tsx          in-app navigation or in-page scroll
     Shot.tsx              product screen with click-to-zoom

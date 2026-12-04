@@ -26,8 +26,8 @@ const LENS_KEY = 'kb-lens'
 
 /** Case-study summaries are the recruiter view; full process pages are the designer view. */
 function lensForRoute(route: Route, fallback: Lens): Lens {
-  if (route === 'connx' || route === 'telmy') return 'recruiter'
-  if (route === 'connx-process' || route === 'telmy-process') return 'designer'
+  if (route === 'connx' || route === 'telmy' || route === 'gigacake') return 'recruiter'
+  if (route === 'connx-process' || route === 'telmy-process' || route === 'gigacake-process') return 'designer'
   return fallback
 }
 
@@ -114,6 +114,7 @@ export interface LensView {
   desBtn: CSSProperties
   connxHref: Route
   telmyHref: Route
+  gigacakeHref: Route
   setRec: () => void
   setDes: () => void
   toggleSummary: () => void
@@ -133,6 +134,7 @@ export function useLensView(): LensView {
     desBtn: lensButtonStyle(!isRec),
     connxHref: isRec ? 'connx' : 'connx-process',
     telmyHref: isRec ? 'telmy' : 'telmy-process',
+    gigacakeHref: isRec ? 'gigacake' : 'gigacake-process',
     setRec: () => setLens('recruiter'),
     setDes: () => setLens('designer'),
     toggleSummary,
