@@ -54,7 +54,7 @@ export function ResumeViewer() {
             src={resumePage}
             alt="Résumé of Vishnu Koushik Bandaru, Product Designer: summary, experience at Leoforce and PractiSc, selected projects, education and skills."
             width={1654}
-            height={2339}
+            height={2341}
           />
         )}
       </div>
