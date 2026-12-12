@@ -3,6 +3,8 @@ import { VersionTimeline } from '../components/case/Timeline'
 import { HashLink } from '../components/HashLink'
 import { PromoVideo } from '../components/PromoVideo'
 import { Shot } from '../components/Shot'
+import { NextCaseLink } from '../components/case/NextCaseLink'
+import { caseNumber } from '../data/caseStudies'
 
 export default function TelmyProcess() {
   return (
@@ -23,7 +25,7 @@ export default function TelmyProcess() {
       </header>
       {/* TITLE */}
       <section className="gutter wrap" style={{ maxWidth: "1240px", margin: "0 auto", padding: "80px 32px 40px" }}>
-        <p className="eyebrow">Case study 02 · AI · Mobile · Studio project</p>
+        <p className="eyebrow">Case study {caseNumber('telmy')} · AI · Mobile · Studio project</p>
         <h1 style={{ margin: "18px 0 0", fontSize: "clamp(56px, 8vw, 120px)", lineHeight: "0.95", letterSpacing: "-0.045em", fontWeight: "500" }}>Telmy</h1>
         <p style={{ margin: "14px 0 0", fontFamily: "'JetBrains Mono', ui-monospace, monospace", fontSize: "13px", letterSpacing: "0.04em", textTransform: "uppercase", color: "var(--ink2)" }}>A mobile personal assistant for managers</p>
         <p style={{ margin: "28px 0 0", maxWidth: "30ch", fontSize: "clamp(24px, 2.4vw, 34px)", lineHeight: "1.25", letterSpacing: "-0.015em" }}>
@@ -671,7 +673,7 @@ export default function TelmyProcess() {
               <p style={{ margin: "0", fontSize: "22px" }}>
                 The lesson: an assistant that waits to be asked is one more thing to manage.
               </p>
-              <HashLink to="gigacake-process" style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 24px", borderRadius: "999px", background: "var(--ink)", color: "var(--on-ink)", textDecoration: "none", fontSize: "16px" }}>Next: Giga Cake →</HashLink>
+              <NextCaseLink from="telmy" view="process" />
             </div>
           </section>
         </main>

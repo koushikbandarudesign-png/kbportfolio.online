@@ -3,6 +3,8 @@ import { CaseCol, CaseGrid, Flow, Stat } from '../components/case/CaseGrid'
 import { PhaseTimeline } from '../components/case/Timeline'
 import { HashLink } from '../components/HashLink'
 import { Shot } from '../components/Shot'
+import { NextCaseLink } from '../components/case/NextCaseLink'
+import { caseNumber } from '../data/caseStudies'
 
 interface FigureProps {
   name: string
@@ -76,7 +78,7 @@ export default function GigaCakeProcess() {
         </div>
       </header>
       <section className="gutter wrap" style={{ maxWidth: "1240px", margin: "0 auto", padding: "80px 32px 40px" }}>
-        <p className="eyebrow">Case study 03 · Systems design · Public health · Studio project</p>
+        <p className="eyebrow">Case study {caseNumber('gigacake')} · Systems design · Public health · Studio project</p>
         <h1 style={{ margin: "18px 0 0", fontSize: "clamp(56px, 8vw, 120px)", lineHeight: "0.95", letterSpacing: "-0.045em", fontWeight: "500" }}>Giga Cake</h1>
         <p style={{ margin: "14px 0 0", fontFamily: "'JetBrains Mono', ui-monospace, monospace", fontSize: "13px", letterSpacing: "0.04em", textTransform: "uppercase", color: "var(--ink2)" }}>A systems map of food adulteration in India</p>
         <p style={{ margin: "28px 0 0", maxWidth: "30ch", fontSize: "clamp(24px, 2.4vw, 34px)", lineHeight: "1.25", letterSpacing: "-0.015em" }}>
@@ -506,7 +508,7 @@ export default function GigaCakeProcess() {
             <p style={{ margin: "16px 0 0", fontSize: "18px", lineHeight: "1.65", color: "var(--ink2)", maxWidth: "62ch" }}>The natural next steps: a larger survey beyond campus, working with food safety officials on the inspection brief, and testing the game with children.</p>
             <div style={{ marginTop: "64px", paddingTop: "32px", borderTop: "1px solid var(--line)", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "16px" }}>
               <p style={{ margin: "0", fontSize: "22px" }}>The lesson: you can’t test your way out of a system that rewards adulteration.</p>
-              <HashLink to="connx-process" style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 24px", borderRadius: "999px", background: "var(--ink)", color: "var(--on-ink)", textDecoration: "none", fontSize: "16px" }}>Next: CONNX →</HashLink>
+              <NextCaseLink from="gigacake" view="process" />
             </div>
           </section>
         </main>

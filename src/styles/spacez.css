@@ -1,0 +1,423 @@
+/* Spacez case study: phone strips, chat mock, people cards and the full-screen prototype viewer. */
+
+.cs-phones {
+  display: grid;
+  grid-template-columns: repeat(var(--cs-cols, 3), minmax(0, 1fr));
+  gap: 32px 24px;
+  margin-top: 32px;
+  align-items: start;
+}
+
+.cs-phone {
+  margin: 0;
+  min-width: 0;
+}
+
+.cs-phone img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  aspect-ratio: 393 / 852;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 22px;
+  border: 1px solid var(--line2);
+  background: #fff;
+  cursor: zoom-in;
+}
+
+.cs-phone figcaption {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink2);
+  max-width: 300px;
+}
+
+.cs-phone-step {
+  display: block;
+  margin-bottom: 4px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.cs-phone-title {
+  display: block;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.cs-rail {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin-top: 32px;
+  padding-bottom: 16px;
+  scrollbar-width: thin;
+}
+
+.cs-rail .cs-phone {
+  flex: 0 0 220px;
+  scroll-snap-align: start;
+}
+
+.cs-proto {
+  display: block;
+  width: 100%;
+  height: min(820px, calc(100vh - 120px));
+  min-height: 560px;
+  margin-top: 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #f4eeea;
+}
+
+.cs-chat {
+  margin: 32px 0 0;
+  padding: 20px 18px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+}
+
+.cs-chat-head {
+  padding: 0 4px 12px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+
+.cs-msg {
+  align-self: flex-start;
+  max-width: 80%;
+  padding: 9px 14px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.cs-msg.is-me {
+  align-self: flex-end;
+  background: var(--placeholder);
+}
+
+.cs-msg-who {
+  display: block;
+  font-size: 12px;
+  color: var(--ink3);
+  margin-bottom: 2px;
+}
+
+.cs-msg-n {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-ink);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  vertical-align: 1px;
+}
+
+@media (max-width: 760px) {
+  .cs-phones {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 28px 16px;
+  }
+
+  .cs-phone img {
+    border-radius: 16px;
+  }
+
+  .cs-rail .cs-phone {
+    flex-basis: 180px;
+  }
+
+  .cs-proto {
+    min-height: 640px;
+    border-radius: 12px;
+  }
+
+  .cs-msg {
+    max-width: 92%;
+  }
+}
+
+.proto-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 60;
+  background: #0a0a09e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(64px + env(safe-area-inset-top, 0px)) 24px calc(24px + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box;
+}
+
+.proto-overlay iframe {
+  width: min(1240px, 100%);
+  height: 100%;
+  border: 0;
+  border-radius: 16px;
+  background: #f4eeea;
+}
+
+.proto-close {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .proto-overlay {
+    padding: calc(64px + env(safe-area-inset-top, 0px)) 0 0;
+  }
+
+  .proto-overlay iframe {
+    border-radius: 12px 12px 0 0;
+  }
+}
+
+.cs-face {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cs-face.is-lead {
+  background: var(--accent);
+  color: var(--on-ink);
+}
+
+.cs-face.is-friend {
+  background: var(--surface);
+  color: var(--ink2);
+  border: 1px solid var(--line2);
+}
+
+.cs-face.is-friend.is-picked {
+  border: 2px solid var(--ink);
+  color: var(--ink);
+}
+
+.cs-face.is-biz {
+  width: 32px;
+  height: 32px;
+  font-size: 13px;
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.cs-face.is-lg {
+  width: 52px;
+  height: 52px;
+  font-size: 20px;
+}
+
+.cs-trip {
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.cs-trip-faces {
+  display: flex;
+}
+
+.cs-trip-faces .cs-face + .cs-face {
+  margin-left: -8px;
+  box-shadow: 0 0 0 3px var(--bg);
+}
+
+.cs-trip-faces .cs-face.is-lead {
+  margin-right: 14px;
+  box-shadow: 0 0 0 3px var(--bg);
+}
+
+.cs-trip-note {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink2);
+}
+
+.cs-trip-note strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.cs-people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.cs-person {
+  padding: 28px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.cs-person-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cs-person-name {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.cs-person-meta {
+  margin: 4px 0 0;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+
+.cs-chip {
+  display: inline-flex;
+  margin: 20px 0 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink2);
+}
+
+.cs-needs {
+  margin: 22px 0 0;
+  display: grid;
+  gap: 0;
+}
+
+.cs-needs > div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.cs-needs dt {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  padding-top: 3px;
+}
+
+.cs-needs dt.is-want {
+  color: var(--accent);
+}
+
+.cs-needs dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.cs-business {
+  margin-top: 12px;
+  padding: 24px 28px;
+  border-radius: 16px;
+  border: 1px dashed var(--line3);
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 16px 32px;
+  align-items: center;
+}
+
+.cs-business-name {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+}
+
+.cs-needs.is-row {
+  margin: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.cs-needs.is-row > div {
+  grid-template-columns: 1fr;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+}
+
+@media (max-width: 760px) {
+  .cs-people,
+  .cs-business,
+  .cs-needs.is-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-person {
+    padding: 22px;
+  }
+
+  .cs-needs > div {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+
+  .cs-trip-faces .cs-face {
+    width: 34px;
+    height: 34px;
+    font-size: 13px;
+  }
+}

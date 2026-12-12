@@ -4,6 +4,8 @@ import { PhaseTimeline } from '../components/case/Timeline'
 import { WorkflowMap } from '../components/case/WorkflowMap'
 import { HashLink } from '../components/HashLink'
 import { Shot } from '../components/Shot'
+import { NextCaseLink } from '../components/case/NextCaseLink'
+import { caseNumber } from '../data/caseStudies'
 
 export default function ConnxProcess() {
   return (
@@ -24,7 +26,7 @@ export default function ConnxProcess() {
       </header>
       {/* TITLE */}
       <section className="gutter wrap" style={{ maxWidth: "1240px", margin: "0 auto", padding: "80px 32px 40px" }}>
-        <p className="eyebrow">Case study 01 · Enterprise · Leoforce × Woxsen University</p>
+        <p className="eyebrow">Case study {caseNumber('connx')} · Enterprise · Leoforce × Woxsen University</p>
         <h1 style={{ margin: "18px 0 0", fontSize: "clamp(56px, 8vw, 120px)", lineHeight: "0.95", letterSpacing: "-0.045em", fontWeight: "500" }}>CONNX</h1>
         <p style={{ margin: "14px 0 0", fontFamily: "'JetBrains Mono', ui-monospace, monospace", fontSize: "13px", letterSpacing: "0.04em", textTransform: "uppercase", color: "var(--ink2)" }}>
           A communication platform built for recruiters, not bent toward them
@@ -619,7 +621,7 @@ export default function ConnxProcess() {
             </p>
             <div style={{ marginTop: "64px", paddingTop: "32px", borderTop: "1px solid var(--line)", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "16px" }}>
               <p style={{ margin: "0", fontSize: "22px" }}>The lesson: understand before you design.</p>
-              <HashLink to="telmy-process" style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 24px", borderRadius: "999px", background: "var(--ink)", color: "var(--on-ink)", textDecoration: "none", fontSize: "16px" }}>Next: Telmy →</HashLink>
+              <NextCaseLink from="connx" view="process" />
             </div>
           </section>
         </main>
