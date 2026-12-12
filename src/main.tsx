@@ -6,6 +6,7 @@ import { SiteProvider } from './context/SiteContext'
 import './styles/global.css'
 import './styles/patterns.css'
 import './styles/case.css'
+import './styles/spacez.css'
 import './styles/responsive.css'
 
 createRoot(document.getElementById('root')!).render(

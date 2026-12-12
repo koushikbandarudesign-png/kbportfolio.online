@@ -4,23 +4,29 @@ import { ResumeViewer } from './components/ResumeViewer'
 import { ThemeSlider } from './components/ThemeSlider'
 import { useSite } from './context/SiteContext'
 import { useScrollSpy } from './hooks/useScrollSpy'
+import AllWork from './pages/AllWork'
 import Connx from './pages/Connx'
 import ConnxProcess from './pages/ConnxProcess'
 import GigaCake from './pages/GigaCake'
 import GigaCakeProcess from './pages/GigaCakeProcess'
 import Home from './pages/Home'
 import Telmy from './pages/Telmy'
+import Spacez from './pages/Spacez'
+import SpacezProcess from './pages/SpacezProcess'
 import TelmyProcess from './pages/TelmyProcess'
 import { TITLES, type Route } from './routes'
 
 const PAGES: Record<Route, ComponentType> = {
   home: Home,
+  'all-work': AllWork,
   connx: Connx,
   'connx-process': ConnxProcess,
   telmy: Telmy,
   'telmy-process': TelmyProcess,
   gigacake: GigaCake,
   'gigacake-process': GigaCakeProcess,
+  spacez: Spacez,
+  'spacez-process': SpacezProcess,
 }
 
 export default function App() {

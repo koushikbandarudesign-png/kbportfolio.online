@@ -4,6 +4,8 @@ import { OptionCard } from '../components/case/OptionCard'
 import { HashLink } from '../components/HashLink'
 import { Shot } from '../components/Shot'
 import { useLensView } from '../context/SiteContext'
+import { NextCaseLink } from '../components/case/NextCaseLink'
+import { caseNumber } from '../data/caseStudies'
 
 /** Screen with a caption, sized for a three-up row. */
 interface FigureProps {
@@ -39,7 +41,7 @@ export default function GigaCake() {
         </div>
       </header>
       <section className="gutter wrap" style={{ maxWidth: "1240px", margin: "0 auto", padding: "80px 32px 48px" }}>
-        <p className="eyebrow">Case study 03 · Systems design · Public health</p>
+        <p className="eyebrow">Case study {caseNumber('gigacake')} · Systems design · Public health</p>
         <h1 style={{ margin: "18px 0 0", fontSize: "clamp(56px, 8vw, 120px)", lineHeight: "0.95", letterSpacing: "-0.045em", fontWeight: "500" }}>Giga Cake</h1>
         <p style={{ margin: "28px 0 0", maxWidth: "30ch", fontSize: "clamp(24px, 2.4vw, 34px)", lineHeight: "1.25", letterSpacing: "-0.015em" }}>
           Food adulteration isn’t one dishonest vendor.
@@ -247,7 +249,7 @@ export default function GigaCake() {
             </div>
             <div style={{ marginTop: "64px", paddingTop: "32px", borderTop: "1px solid var(--line)", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "16px" }}>
               <p style={{ margin: "0", fontSize: "22px" }}>The lesson: you can’t test your way out of a system that rewards adulteration.</p>
-              <HashLink to="gigacake-process" style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 24px", borderRadius: "999px", background: "var(--ink)", color: "var(--on-ink)", textDecoration: "none", fontSize: "16px" }}>Read the full process →</HashLink>
+              <NextCaseLink from="gigacake" view="summary" />
             </div>
           </section>
         </main>

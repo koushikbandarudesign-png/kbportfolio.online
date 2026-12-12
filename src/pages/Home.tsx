@@ -6,6 +6,8 @@ import { ResumeLink } from '../components/ResumeLink'
 import { Shot } from '../components/Shot'
 import { ToViewSwitch } from '../components/ToViewSwitch'
 import { useLensView } from '../context/SiteContext'
+import { AllWorkLink } from '../components/AllWorkLink'
+import { caseNumber } from '../data/caseStudies'
 
 /** Hidden until the real quotes are in; set to true to bring the section and its nav link back. */
 const SHOW_REFERENCES = false
@@ -45,6 +47,7 @@ export default function Home() {
           <nav aria-label="Sections" style={{ display: "flex", flexWrap: "wrap", gap: "28px", fontSize: "15px" }}>
             <HashLink to="top" style={{ textDecoration: "none", color: "var(--ink2)" }}>Intro</HashLink>
             <HashLink to="work" style={{ textDecoration: "none", color: "var(--ink2)" }}>Work</HashLink>
+            <HashLink to="all-work" style={{ textDecoration: "none", color: "var(--ink2)" }}>All work</HashLink>
             <HashLink to="principles" style={{ textDecoration: "none", color: "var(--ink2)" }}>Principles</HashLink>
             {SHOW_REFERENCES && <HashLink to="references" style={{ textDecoration: "none", color: "var(--ink2)" }}>References</HashLink>}
             <HashLink to="about" style={{ textDecoration: "none", color: "var(--ink2)" }}>About</HashLink>
@@ -170,7 +173,7 @@ export default function Home() {
               <Shot name="dashboard" zoomable={false} alt="CONNX recruiter dashboard: today’s call stats, a prioritised action plan and a LEO Assist suggestion" loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 10", objectFit: "cover", borderRadius: "16px", border: "1px solid var(--line)", background: "#FFFFFF", cursor: "pointer" }} />
             </HashLink>
             <div style={{ flex: "1 1 420px", maxWidth: "520px" }}>
-              <p className="eyebrow">01 · Enterprise · Leoforce</p>
+              <p className="eyebrow">{caseNumber("connx")} · Enterprise · Leoforce</p>
               <h3 style={{ margin: "12px 0 0", fontSize: "44px", letterSpacing: "-0.025em", fontWeight: "500", lineHeight: "1.05" }}>CONNX</h3>
               <p style={{ margin: "10px 0 0", fontSize: "19px", lineHeight: "1.45", color: "var(--ink2)" }}>
                 A communication layer between the ATS and the recruiter’s day.
@@ -227,7 +230,7 @@ export default function Home() {
           {/* TELMY */}
           <article style={{ marginTop: "96px", display: "flex", flexWrap: "wrap-reverse", gap: "48px", alignItems: "center" }}>
             <div style={{ flex: "1 1 420px", maxWidth: "520px" }}>
-              <p className="eyebrow">02 · AI · Mobile</p>
+              <p className="eyebrow">{caseNumber("telmy")} · AI · Mobile</p>
               <h3 style={{ margin: "12px 0 0", fontSize: "44px", letterSpacing: "-0.025em", fontWeight: "500", lineHeight: "1.05" }}>Telmy</h3>
               <p style={{ margin: "10px 0 0", fontSize: "19px", lineHeight: "1.45", color: "var(--ink2)" }}>
                 An assistant that answers the call when you can’t, and drafts what it hears into your calendar.
@@ -283,65 +286,96 @@ export default function Home() {
             <PromoVideo ambient preload="metadata" aria-label="Telmy promo film" style={{ flex: "1 1 560px", minWidth: "0", aspectRatio: "16 / 10", borderRadius: "16px", background: "#000", objectFit: "cover" }} />
           </article>
           {/* GIGA CAKE */}
-          <article style={{ marginTop: "96px", display: "flex", flexWrap: "wrap", gap: "48px", alignItems: "center" }}>
-            <HashLink to={v.gigacakeHref} aria-label="Giga Cake case study" style={{ flex: "1 1 560px", minWidth: "0", display: "block", textDecoration: "none" }}>
-              <Shot name="gc-cake" zoomable={false} alt="The Giga Cake: three tiers of India’s food supply chain on a plate of outside forces, with lines tracing how adulteration moves between stakeholders" loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 10", objectFit: "cover", borderRadius: "16px", border: "1px solid var(--line)", background: "#FFFFFF", cursor: "pointer" }} />
-            </HashLink>
-            <div style={{ flex: "1 1 420px", maxWidth: "520px" }}>
-              <p className="eyebrow">03 · Systems design · Public health</p>
-              <h3 style={{ margin: "12px 0 0", fontSize: "44px", letterSpacing: "-0.025em", fontWeight: "500", lineHeight: "1.05" }}>Giga Cake</h3>
-              <p style={{ margin: "10px 0 0", fontSize: "19px", lineHeight: "1.45", color: "var(--ink2)" }}>
-                A systems map of why food adulteration persists in India, and where design can act on it.
-              </p>
-              {v.isRec && (
-                <>
-                  <dl className="dl-2col" style={{ margin: "28px 0 0", display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "16px", borderTop: "1px solid var(--line)", paddingTop: "20px" }}>
-                    <div>
-                      <dt className="label">Role</dt>
-                      <dd className="meta-value-sm">Systems designer</dd>
-                    </div>
-                    <div>
-                      <dt className="label">Timeline</dt>
-                      <dd className="meta-value-sm">2 months</dd>
-                    </div>
-                    <div>
-                      <dt className="label">Team</dt>
-                      <dd className="meta-value-sm">Four designers</dd>
-                    </div>
-                  </dl>
-                  <div style={{ marginTop: "20px", padding: "20px", borderRadius: "12px", background: "var(--surface)", border: "1px solid var(--line)" }}>
-                    <p style={{ margin: "0", fontSize: "36px", letterSpacing: "-0.02em" }}>50+</p>
-                    <p style={{ margin: "6px 0 0", fontSize: "15px", lineHeight: "1.5", color: "var(--ink2)" }}>
-                      home tests already published by FSSAI, yet most of the people we asked barely knew them.
-                    </p>
-                  </div>
-                </>
-              )}
-              {v.isDes && (
-                <>
-                  <p style={{ margin: "28px 0 12px", fontFamily: "'JetBrains Mono', ui-monospace, monospace", fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--ink3)" }}>The hard decision</p>
-                  <ul style={{ margin: "0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "8px" }}>
-                    <li style={{ display: "flex", justifyContent: "space-between", gap: "12px", alignItems: "center", padding: "14px 16px", borderRadius: "10px", border: "1px solid var(--line)", background: "var(--surface)" }}>
-                      <span style={{ fontSize: "16px", color: "var(--ink3)", textDecoration: "line-through" }}>Heavier fines and more raids</span>
-                      <span style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace", fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--ink3)" }}>Rejected</span>
-                    </li>
-                    <li style={{ display: "flex", justifyContent: "space-between", gap: "12px", alignItems: "center", padding: "14px 16px", borderRadius: "10px", border: "1px solid var(--line)", background: "var(--surface)" }}>
-                      <span style={{ fontSize: "16px", color: "var(--ink3)", textDecoration: "line-through" }}>An awareness campaign on its own</span>
-                      <span style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace", fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--ink3)" }}>Rejected</span>
-                    </li>
-                    <li style={{ display: "flex", justifyContent: "space-between", gap: "12px", alignItems: "center", padding: "14px 16px", borderRadius: "10px", border: "2px solid var(--accent)", background: "var(--surface)" }}>
-                      <span style={{ fontSize: "16px", color: "var(--ink)" }}>Map the whole system, then pick leverage points</span>
-                      <span style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace", fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--accent)" }}>Chosen</span>
-                    </li>
-                  </ul>
-                  <p style={{ margin: "14px 0 0", fontSize: "15px", lineHeight: "1.5", color: "var(--ink2)" }}>
-                    Each obvious fix treated one symptom. The map showed where they connect.
-                  </p>
-                </>
-              )}
-              <HashLink to={v.gigacakeHref} style={{ marginTop: "24px", display: "inline-flex", alignItems: "center", minHeight: "44px", fontSize: "16px", color: "var(--accent)", textDecoration: "none" }}>Read the case study →</HashLink>
-            </div>
-          </article>
+<article style={{marginTop:"96px",display:"flex",flexWrap:"wrap",gap:"48px",alignItems:"center"}}>
+<HashLink to={v.spacezHref} aria-label="Spacez group trips case study" style={{flex:"1 1 560px",minWidth:"0",display:"block",textDecoration:"none"}}>
+<Shot name="sz-hero" zoomable={false} alt="Three Spacez phone screens: a friend voting from a shared link, the group’s live trip with votes and per-person prices, and the sheet shown when the favourite villa sells out" loading="lazy" decoding="async" style={{display:"block",width:"100%",height:"auto",aspectRatio:"16 / 10",objectFit:"cover",borderRadius:"16px",border:"1px solid var(--line)",background:"#F3E9E1",cursor:"pointer"}} />
+</HashLink>
+<div style={{flex:"1 1 420px",maxWidth:"520px"}}>
+<p className="eyebrow">
+{caseNumber("spacez")} · Product design · Travel
+</p>
+<h3 style={{margin:"12px 0 0",fontSize:"44px",letterSpacing:"-0.025em",fontWeight:"500",lineHeight:"1.05"}}>
+Spacez
+</h3>
+<p style={{margin:"10px 0 0",fontSize:"19px",lineHeight:"1.45",color:"var(--ink2)"}}>
+Group trips for a villa rental app: one live list a group decides from, without leaving WhatsApp.
+</p>
+{v.isRec&&<>
+<dl className="dl-2col" style={{margin:"28px 0 0",display:"grid",gridTemplateColumns:"repeat(3, minmax(0, 1fr))",gap:"16px",borderTop:"1px solid var(--line)",paddingTop:"20px"}}>
+<div>
+<dt className="label">
+Role
+</dt>
+<dd className="meta-value-sm">
+Product designer
+</dd>
+</div>
+<div>
+<dt className="label">
+Context
+</dt>
+<dd className="meta-value-sm">
+Design assignment
+</dd>
+</div>
+<div>
+<dt className="label">
+Team
+</dt>
+<dd className="meta-value-sm">
+Solo
+</dd>
+</div>
+</dl>
+<div style={{marginTop:"20px",padding:"20px",borderRadius:"12px",background:"var(--surface)",border:"1px solid var(--line)"}}>
+<p style={{margin:"0",fontSize:"36px",letterSpacing:"-0.02em"}}>
+16
+</p>
+<p style={{margin:"6px 0 0",fontSize:"15px",lineHeight:"1.5",color:"var(--ink2)"}}>
+issues I found and fixed by reviewing my own prototype against heuristics and testing every path.
+</p>
+</div>
+</>}
+{v.isDes&&<>
+<p style={{margin:"28px 0 12px",fontFamily:"'JetBrains Mono', ui-monospace, monospace",fontSize:"12px",textTransform:"uppercase",letterSpacing:"0.06em",color:"var(--ink3)"}}>
+The hard decision
+</p>
+<ul style={{margin:"0",padding:"0",listStyle:"none",display:"flex",flexDirection:"column",gap:"8px"}}>
+<li style={{display:"flex",justifyContent:"space-between",gap:"12px",alignItems:"center",padding:"14px 16px",borderRadius:"10px",border:"1px solid var(--line)",background:"var(--surface)"}}>
+<span style={{fontSize:"16px",color:"var(--ink3)",textDecoration:"line-through"}}>
+A group chat inside Spacez
+</span>
+<span style={{fontFamily:"'JetBrains Mono', ui-monospace, monospace",fontSize:"11px",textTransform:"uppercase",letterSpacing:"0.06em",color:"var(--ink3)"}}>
+Rejected
+</span>
+</li>
+<li style={{display:"flex",justifyContent:"space-between",gap:"12px",alignItems:"center",padding:"14px 16px",borderRadius:"10px",border:"1px solid var(--line)",background:"var(--surface)"}}>
+<span style={{fontSize:"16px",color:"var(--ink3)",textDecoration:"line-through"}}>
+Countdown timers and fake urgency
+</span>
+<span style={{fontFamily:"'JetBrains Mono', ui-monospace, monospace",fontSize:"11px",textTransform:"uppercase",letterSpacing:"0.06em",color:"var(--ink3)"}}>
+Rejected
+</span>
+</li>
+<li style={{display:"flex",justifyContent:"space-between",gap:"12px",alignItems:"center",padding:"14px 16px",borderRadius:"10px",border:"2px solid var(--accent)",background:"var(--surface)"}}>
+<span style={{fontSize:"16px",color:"var(--ink)"}}>
+Invite on WhatsApp, vote in the browser
+</span>
+<span style={{fontFamily:"'JetBrains Mono', ui-monospace, monospace",fontSize:"11px",textTransform:"uppercase",letterSpacing:"0.06em",color:"var(--accent)"}}>
+Chosen
+</span>
+</li>
+</ul>
+<p style={{margin:"14px 0 0",fontSize:"15px",lineHeight:"1.5",color:"var(--ink2)"}}>
+The group already lives in its chat. Spacez only had to bring the true prices.
+</p>
+</>}
+<HashLink to={v.spacezHref} style={{marginTop:"24px",display:"inline-flex",alignItems:"center",minHeight:"44px",fontSize:"16px",color:"var(--accent)",textDecoration:"none"}}>
+Read the case study →
+</HashLink>
+</div>
+</article>
+<AllWorkLink />
         </div>
       </section>
       {/* PRINCIPLES (the one dark moment) */}
